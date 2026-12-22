@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <title>JIMI – It’s ME. It’s JIMI.</title>
+      <meta name="robots" content="All">
+    <meta name="Yeti" content="index, follow">
+    <meta name="Yeti" content="All">
+    <meta name="googlebot" content="All">
+    <meta name="googlebot" content="index, follow">
+    <meta name="daum" content="All">
+    <meta name="daum" content="index, follow">
+    <meta name="title" content="웹디자이너 - 홍지미 포트폴리오">
+    <meta name="description" content="웹디자이너 홍지미입니다. 포트폴리오 방문을 환영">
+    <meta name="keywords" content="웹디자이너, 웹퍼블리셔, 대구 디자이너, 포트폴리오">
+    <meta name="author" content="홍지미">
+    <meta name="content-language" content="kr">
+
+     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="jimi">
+    <meta property="og:title" content="It's ME. It's JIMI">
+    <meta property="og:description" content="Welcome to Jimi's Portfoilo">
+    <meta property="og:image" content="#">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="300">
+
+  <meta name="claude:search"
+    content="JIMI의 인터랙티브 모션 포트폴리오. 파동이 원이 되어 헤더로 흘러들어가는 인트로, 스크롤하면 커지며 배경이 되는 오브, 프로젝트마다 화면 가득 채우는 프레임으로 변형되는 원형 오브젝트, 둥둥 떠다니는 원형 그라디언트와 스트로크 배경, 다크 남색과 시안 포인트의 웹사이트.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap">
+  <style>
+    :root {
+      --bg: #0A0730;
+      --cy: #4DC8FF;
+      --bl: #3B6BFF;
+      --vi: #7B3FF2;
+      --pu: #4B12A6;
+      --w: #fff;
+      --mu: #B7B3EA;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      color: var(--w);
+      font: 400 17px/1.7 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(#070521, #0F0A45 30%, #1A0F6A 62%, #0A0730)
+    }
+
+    body.lock {
+      overflow: hidden
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: Poppins, 'Noto Sans KR', sans-serif;
+      line-height: 1.1
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cy);
+      outline-offset: 3px
+    }
+
+    .pill {
+      border: 1.5px solid var(--cy);
+      background: transparent;
+      color: var(--cy);
+      padding: 9px 22px;
+      border-radius: 999px;
+      font: 600 14px Poppins, sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .25s, color .25s
+    }
+
+    .pill:hover {
+      background: var(--cy);
+      color: var(--bg)
+    }
+
+    .rip {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border-radius: 50%;
+      border: 2px solid var(--cy);
+      pointer-events: none;
+      z-index: 90;
+      animation: rip .9s ease-out forwards
+    }
+
+    @keyframes rip {
+      to {
+        transform: scale(10);
+        opacity: 0
+      }
+    }
+
+    /* fixed layers */
+    #grow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1s;
+      will-change: transform
+    }
+
+    #grow .orb2 {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      aspect-ratio: auto
+    }
+
+    #grow .orb2::after {
+      background: radial-gradient(circle, #0A073022 0, #0A0730aa 100%)
+    }
+
+    #scenes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity .6s
+    }
+
+    .scn {
+      position: absolute;
+      inset: 0;
+      clip-path: circle(0% at 50% 55%);
+      transition: clip-path .85s cubic-bezier(.77, 0, .18, 1)
+    }
+
+    .scn.on {
+      clip-path: circle(150% at 50% 55%)
+    }
+
+    .s1 {
+      background: radial-gradient(circle at 30% 30%, #B14DFF, transparent 55%), linear-gradient(135deg, #2A0F7A, #6B2FD8)
+    }
+
+    .s2 {
+      background: radial-gradient(circle at 70% 20%, #ffffff99, transparent 45%), #4DC8FF
+    }
+
+    .s3 {
+      background: radial-gradient(circle at 25% 70%, #3B6BFF, transparent 55%), linear-gradient(160deg, #0A0730, #2B1BAA)
+    }
+
+    body.arrived #grow {
+      opacity: 1
+    }
+
+    body.noscn #grow,
+    body.noscn #scenes {
+      opacity: 0
+    }
+
+    #amb {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    .am {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform
+    }
+
+    .am b {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      animation: fl var(--t, 10s) ease-in-out infinite alternate
+    }
+
+    .am.r b {
+      border: 7px solid #A69BFFa6;
+      box-shadow: 0 0 30px #A69BFF55
+    }
+
+    .am.r.c b {
+      border-color: #4DC8FFb3;
+      box-shadow: 0 0 30px #4DC8FF55
+    }
+
+    .am.o b {
+      background: radial-gradient(circle at 35% 30%, #EC8BFF66, #3B6BFF22 60%, transparent 72%);
+      filter: blur(30px)
+    }
+
+    .am.o.b2 b {
+      background: radial-gradient(circle at 60% 40%, #4DC8FF55, #7B3FF222 60%, transparent 72%)
+    }
+
+    @keyframes fl {
+      to {
+        transform: translate3d(var(--fx, 30px), var(--fy, -40px), 0) scale(1.1)
+      }
+    }
+
+    #morph {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      overflow: hidden;
+      box-shadow: 0 0 100px #3B6BFF66;
+      will-change: transform, width, height
+    }
+
+    #morph .mi {
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(from 0deg, #3B6BFF, #7B3FF2, #0A0730 40%, #4DC8FF 65%, #EC8BFF 85%, #3B6BFF);
+      filter: blur(24px);
+      animation: spin 9s linear infinite
+    }
+
+    #morph::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 32% 26%, #ffffff55, transparent 28%), linear-gradient(transparent 35%, #0A0730b8)
+    }
+
+    /* intro */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #000;
+      transition: opacity 1s, background 1.2s
+    }
+
+    #intro.clear {
+      background: transparent
+    }
+
+    #intro.off {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .st {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .9s
+    }
+
+    .st.on {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    #s0 {
+      background: #000;
+      font-family: Poppins, sans-serif
+    }
+
+    #s0 h1 {
+      font: 700 clamp(18px, 3vw, 26px) Poppins, sans-serif;
+      letter-spacing: .04em
+    }
+
+    #s0 p {
+      max-width: 34em;
+      margin: 0;
+      color: #e5e5e5;
+      font-size: 14px;
+      line-height: 1.9;
+      letter-spacing: .04em;
+      text-transform: uppercase
+    }
+
+    .A {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      background: transparent;
+      font: 700 12px Poppins;
+      vertical-align: middle;
+      margin: 0 4px;
+      animation: pls 1.6s ease-in-out infinite
+    }
+
+    @keyframes pls {
+      50% {
+        box-shadow: 0 0 0 8px #4DC8FF22, 0 0 24px #4DC8FF88
+      }
+    }
+
+    #s1 {
+      background: radial-gradient(circle at 50% 50%, #1b1366, #08062b 70%)
+    }
+
+    #sub {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 62%;
+      font: 400 clamp(18px, 3vw, 28px) Poppins, sans-serif;
+      white-space: pre-wrap
+    }
+
+    #sub span {
+      display: inline-block
+    }
+
+    #skip {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      background: none;
+      border: 0;
+      color: var(--cy);
+      font: 600 13px Poppins;
+      letter-spacing: .06em
+    }
+
+    #wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5
+    }
+
+    /* header: logo box + nav bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      transform: translateY(-140%);
+      transition: transform .9s
+    }
+
+    body.in header {
+      transform: none
+    }
+
+    .logo,
+    #mute,
+    nav {
+      background: #0A0730cc;
+      border: 1px solid #4DC8FF4d;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px)
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px
+    }
+
+    .logo i {
+      position: relative;
+      display: block;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--cy);
+      box-shadow: 0 0 14px var(--bl);
+      transition: opacity .4s
+    }
+
+    .logo i::after {
+      content: "/";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 700 12px Poppins;
+      color: var(--cy)
+    }
+
+    body:not(.arrived) .logo i {
+      opacity: 0
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 16px
+    }
+
+    nav a {
+      position: relative;
+      padding: 14px 22px;
+      border-radius: 11px;
+      font: 700 13px/1 Poppins, sans-serif;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .3s, color .3s
+    }
+
+    nav a:hover {
+      background: #ffffff1a
+    }
+
+    nav a.act {
+      background: var(--cy);
+      color: #0A0730
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: -14px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cy) calc(var(--pg, 0)*100%), #ffffff26 calc(var(--pg, 0)*100%))
+    }
+
+    #mute {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      color: var(--cy);
+      font-size: 16px
+    }
+
+    main,
+    footer {
+      position: relative;
+      z-index: 1
+    }
+
+    .wrap {
+      width: min(1180px, 100% - 48px);
+      margin: 0 auto
+    }
+
+    .rv {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .9s var(--d, 0s), transform .9s var(--d, 0s)
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: none
+    }
+
+    .orb2 {
+      position: relative;
+      width: min(34vw, 330px);
+      min-width: 200px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 100px #3B6BFF77, 0 0 30px #7B3FF277;
+      animation: wob 6s ease-in-out infinite;
+      flex: none
+    }
+
+    .orb2::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(from 0deg, #3B6BFF, #7B3FF2, #0A0730 40%, #4DC8FF 65%, #3B6BFF);
+      filter: blur(22px);
+      animation: spin 9s linear infinite
+    }
+
+    .orb2::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #ffffffcc, transparent 28%), radial-gradient(circle, transparent 55%, #0A073099)
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes wob {
+      50% {
+        border-radius: 47% 53% 51% 49%/54% 46% 54% 46%;
+        transform: scale(1.05)
+      }
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center
+    }
+
+    #hero .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px
+    }
+
+    .big1 {
+      font: 800 clamp(44px, 8vw, 110px)/1.05 Poppins, sans-serif;
+      letter-spacing: -.02em
+    }
+
+    .sec {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 0;
+      overflow: hidden
+    }
+
+    .tl {
+      font: 700 clamp(24px, 4.4vw, 56px)/1.5 'Noto Sans KR', sans-serif;
+      margin: 0;
+      text-shadow: 0 2px 28px #0A073099
+    }
+
+    .hl {
+      color: var(--cy)
+    }
+
+    .circ {
+      position: relative;
+      display: inline-block;
+      padding: 0 .35em
+    }
+
+    .circ svg {
+      position: absolute;
+      inset: -12% 0;
+      width: 100%;
+      height: 124%;
+      fill: none;
+      stroke: var(--cy);
+      stroke-width: 2.5
+    }
+
+    .circ ellipse {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.4s ease .5s
+    }
+
+    .on .circ ellipse,
+    .circ.on ellipse {
+      stroke-dashoffset: 0
+    }
+
+    .wv {
+      display: inline-block;
+      width: 1.4em;
+      height: .7em;
+      vertical-align: middle;
+      fill: none;
+      stroke: var(--cy);
+      stroke-width: 2.6;
+      stroke-linecap: round
+    }
+
+    .ring {
+      position: absolute;
+      right: -16vw;
+      top: 20%;
+      width: 52vw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(#3B6BFF, #7B3FF2, #4DC8FF, #3B6BFF);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7vw), #000 calc(100% - 7vw + 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 7vw), #000 calc(100% - 7vw + 1px));
+      animation: spin 24s linear infinite;
+      opacity: .85;
+      z-index: -1
+    }
+
+    #cyan {
+      color: #0A0730;
+      min-height: 80vh
+    }
+
+    #cyan .hl {
+      color: #fff
+    }
+
+    #cyan .tl {
+      text-shadow: none
+    }
+
+    #me .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      text-align: left
+    }
+
+    .sm {
+      color: var(--mu);
+      font-size: 15px;
+      margin: 0 0 40px
+    }
+
+    .big2 {
+      font: 800 clamp(56px, 10vw, 130px)/1 Poppins, sans-serif
+    }
+
+    /* rising cards */
+    .stage {
+      height: calc(var(--n, 4)*100vh)
+    }
+
+    .pin2 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden
+    }
+
+    .cd {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 92px;
+      bottom: 24px;
+      margin: 0 auto;
+      width: min(1180px, 100% - 48px);
+      border-radius: 34px;
+      padding: clamp(22px, 3.4vw, 46px);
+      background: linear-gradient(145deg, var(--c1), var(--c2));
+      border: 1px solid #ffffff26;
+      box-shadow: 0 -20px 60px #0008;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(20px, 4vw, 56px);
+      overflow: hidden;
+      will-change: transform, filter;
+      transform-origin: 50% 100%
+    }
+
+    .cl {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 0
+    }
+
+    .nm {
+      font: 800 clamp(64px, 11vw, 150px)/.9 Poppins;
+      color: transparent;
+      -webkit-text-stroke: 2px #ffffff40
+    }
+
+    .vb {
+      font: 600 13px Poppins;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cy);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .vb::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2.5px solid var(--cy)
+    }
+
+    .cd h3 {
+      font: 800 clamp(30px, 5vw, 64px)/1.05 Poppins, sans-serif;
+      margin: 10px 0 0
+    }
+
+    .tg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .tg span {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #ffffff40;
+      font: 500 13px Poppins;
+      background: #ffffff12
+    }
+
+    .tg span.pl {
+      border-color: var(--cy);
+      color: var(--cy)
+    }
+
+    .cr {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0
+    }
+
+    .pn {
+      background: var(--cy);
+      color: #0A0730;
+      border-radius: 30px 30px 30px 120px;
+      padding: clamp(22px, 3vw, 40px)
+    }
+
+    .pn h4 {
+      font: 300 clamp(30px, 5vw, 60px) Poppins;
+      letter-spacing: .06em
+    }
+
+    .pn p {
+      margin: 14px 0 0;
+      font-size: 15px;
+      line-height: 1.75
+    }
+
+    .apps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .app {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font: 700 22px Poppins;
+      border: 2px solid;
+      background: #0A0730cc
+    }
+
+    .sk {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px
+    }
+
+    .sk div {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      font: 500 13px Poppins;
+      color: var(--mu)
+    }
+
+    .sk svg {
+      width: 56px;
+      height: 56px;
+      fill: none;
+      stroke: var(--cy);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .edu {
+      border-left: 3px solid var(--cy);
+      padding-left: 22px;
+      display: grid;
+      gap: 22px
+    }
+
+    .edu b {
+      display: block;
+      font: 600 20px Poppins, 'Noto Sans KR';
+      color: var(--cy)
+    }
+
+    .edu span {
+      color: var(--mu);
+      font-size: 15px
+    }
+
+    @media (max-width:820px) {
+      .cd {
+        grid-template-columns: 1fr;
+        overflow: auto;
+        gap: 16px
+      }
+
+      .nm {
+        font-size: 56px
+      }
+
+      .cr {
+        justify-content: flex-start
+      }
+    }
+
+    /* orb anchors */
+    .spc {
+      height: 100vh;
+      display: grid;
+      place-items: center
+    }
+
+    #a0,
+    #aF {
+      width: min(46vw, 46vh, 420px);
+      aspect-ratio: 1
+    }
+
+    /* projects: one full screen each */
+    .pj {
+      position: relative;
+      height: 100vh;
+      min-height: 560px
+    }
+
+    .frame {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 84px;
+      bottom: 24px;
+      border-radius: 28px;
+      overflow: hidden
+    }
+
+    .pc {
+      position: absolute;
+      left: clamp(190px, 24%, 300px);
+      right: 0;
+      top: 17%;
+      bottom: 38%;
+      overflow: hidden;
+      border-radius: 22px 0 0 22px
+    }
+
+    .strip {
+      display: flex;
+      gap: 14px;
+      height: 100%;
+      width: 170%;
+      will-change: transform
+    }
+
+    .tile {
+      flex: 1;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: #ffffffb0;
+      font-size: 14px;
+      background: #ffffff1c;
+      border: 1px solid #ffffff38;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px)
+    }
+
+    .ov {
+      position: absolute;
+      inset: 0;
+      padding: clamp(18px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font: 600 12px Poppins, sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .tags {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .tags span::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--cy);
+      margin-right: 6px;
+      vertical-align: -1px
+    }
+
+    .list {
+      position: absolute;
+      left: clamp(18px, 3vw, 36px);
+      top: 17%;
+      width: clamp(150px, 20%, 260px);
+      display: grid;
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font: 700 12px Poppins;
+      text-transform: uppercase
+    }
+
+    .list li {
+      opacity: .45
+    }
+
+    .list li:first-child {
+      opacity: 1;
+      color: var(--cy);
+      font-size: 17px
+    }
+
+    .list small {
+      display: block;
+      font-weight: 400;
+      color: var(--mu);
+      text-transform: none;
+      font-size: 12px
+    }
+
+    .bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px
+    }
+
+    .big {
+      font: italic 800 clamp(40px, 9vw, 128px)/.95 Poppins, sans-serif;
+      color: var(--cy);
+      text-transform: uppercase;
+      text-shadow: 0 4px 30px #0A0730
+    }
+
+    .meta {
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+      min-width: 190px
+    }
+
+    .meta dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 16px;
+      font-size: 13px
+    }
+
+    .meta dt {
+      color: var(--mu);
+      font-family: Poppins
+    }
+
+    .meta dd {
+      margin: 0
+    }
+
+    #end {
+      padding: 40px 0 0
+    }
+
+    .cb {
+      background: var(--cy);
+      color: #0A0730;
+      border-radius: 36px;
+      min-height: 46vh;
+      padding: clamp(24px, 5vw, 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start
+    }
+
+    .cb h2 {
+      font: 800 clamp(32px, 6vw, 76px)/1.1 Poppins, sans-serif
+    }
+
+    .cb .pill {
+      border-color: #0A0730;
+      color: #0A0730
+    }
+
+    .cb .pill:hover {
+      background: #0A0730;
+      color: var(--cy)
+    }
+
+    #mail {
+      margin-top: 14px;
+      min-height: 1.7em;
+      font-weight: 500
+    }
+
+    .mid {
+      height: 90vh;
+      display: grid;
+      place-items: center
+    }
+
+    footer {
+      background: var(--pu);
+      padding: 22px 36px calc(22px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font: 500 clamp(16px, 2.4vw, 24px) Poppins, sans-serif
+    }
+
+    @media (max-width:820px) {
+
+      #hero .wrap,
+      #me .wrap {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .list {
+        display: none
+      }
+
+      .pc {
+        left: 0;
+        border-radius: 22px
+      }
+
+      .bot {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .big {
+        font-size: clamp(34px, 12vw, 64px)
+      }
+    }
+
+    @media (max-width:560px) {
+      nav a {
+        padding: 12px 10px;
+        font-size: 10.5px
+      }
+
+      .logo,
+      #mute {
+        width: 44px;
+        height: 44px
+      }
+
+      nav {
+        gap: 2px
+      }
+
+      header {
+        gap: 5px;
+        padding-left: 8px;
+        padding-right: 8px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="lock">
+  <div id="grow" aria-hidden="true">
+    <div class="orb2"></div>
+  </div>
+  <div id="scenes" aria-hidden="true"><i class="scn s1"></i><i class="scn s2"></i><i class="scn s3"></i></div>
+  <div id="amb" aria-hidden="true">
+    <i class="am r" data-s="1" style="width:24vmin;height:24vmin;left:8%;top:14%"><b
+        style="--t:11s;--fx:30px;--fy:-40px"></b></i>
+    <i class="am r c" data-s="-1.6" style="width:13vmin;height:13vmin;right:10%;top:56%"><b
+        style="--t:8s;--fx:-24px;--fy:30px"></b></i>
+    <i class="am o" data-s="-.7" style="width:48vmin;height:48vmin;left:-8%;top:58%"><b
+        style="--t:13s;--fx:40px;--fy:-30px"></b></i>
+    <i class="am o b2" data-s="1.3" style="width:38vmin;height:38vmin;right:2%;top:6%"><b
+        style="--t:12s;--fx:-30px;--fy:36px"></b></i>
+  </div>
+  <div id="morph" aria-hidden="true">
+    <div class="mi"></div>
+  </div>
+
+  <div id="intro">
+    <div class="st on" id="s0">
+      <h1>⚠ WARNING – BEFORE YOU START</h1>
+      <p>Welcome to my creative space.<br>This portfolio is a collection of my ideas, experiments, and creative journey.
+      </p>
+      <p>Take a look around, explore my work, and get to know a little more about me. Best experienced on a desktop.</p>
+      <div style="font-size:14px">Click Here <button class="A" id="start" aria-label="A 버튼: 계속하기">A</button> to
+        continue.</div>
+    </div>
+    <div class="st" id="s1">
+      <div id="sub" aria-live="polite"></div><button id="skip">skip</button>
+    </div>
+    <div class="st" id="s2"></div>
+    <canvas id="wave"></canvas>
+  </div>
+
+  <header id="hd"><a class="logo" href="#top" aria-label="JIMI 처음으로"><i></i></a>
+    <nav><a href="#top">Intro</a><a href="#about">About</a><a href="#project">Project</a><a href="#contact">Contact</a>
+    </nav>
+    <button id="mute" aria-label="효과음 끄기">♪</button>
+  </header>
+
+  <main id="top">
+    <section id="hero">
+      <div class="wrap">
+        <h1 class="big1 rv">It’s ME.<br>It’s JIMI.</h1>
+        <div class="orb2" id="oph" style="visibility:hidden" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="sec" data-sc="0">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="tl rv">모든 것은 작은 <span class="circ">신호<svg viewBox="0 0 100 50" preserveAspectRatio="none">
+              <ellipse pathLength="1" cx="50" cy="25" rx="48" ry="22" />
+            </svg></span>에서 시작됩니다.</p>
+      </div>
+    </section>
+    <section class="sec" data-sc="1">
+      <div class="wrap">
+        <p class="tl rv">익숙한 게임의 시작음처럼,<br><b>하나의 <span class="hl">소리</span>가 공간을 깨우고</b><br><b>작은 파동 <svg class="wv"
+              viewBox="0 0 40 20">
+              <path d="M2 10c3-9 5-9 8 0s5 9 8 0 5-9 8 0 5 9 8 0" />
+            </svg> 을 만들어냅니다.</b></p>
+      </div>
+    </section>
+    <section class="sec" id="cyan" data-sc="2">
+      <div class="wrap">
+        <p class="tl rv"><b>파동은 <span class="hl">물결</span>처럼 퍼져나가고,</b><br><b>서로 다른 움직임과 장면을 하나의</b><br><b>흐름으로
+            연결합니다.</b></p>
+      </div>
+    </section>
+    <section class="sec" id="me" data-sc="3">
+      <div class="wrap">
+        <div>
+          <p class="sm rv">이곳은 저의 생각과 감각, 다양한 시도가<br>모여 만들어진 작은 세계입니다.</p>
+          <h2 class="big2 rv" style="--d:.15s">It’s<br><span class="hl">ME.</span></h2>
+          <p class="sm rv" style="--d:.3s;margin:24px 0 0">나만의 취향으로 채우고,<br>나만의 방식으로 표현합니다.</p>
+        </div>
+        <div class="orb2 rv" style="--d:.2s" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="stage" style="--n:4">
+        <div class="pin2">
+          <article class="cd" style="--c1:#17126A;--c2:#0E0A45">
+            <div class="cl">
+              <div class="nm">01</div>
+              <div>
+                <div class="vb">Introducing</div>
+                <h3>Who is<br>JIMI</h3>
+              </div>
+              <div class="tg"><span>Visual Storyteller</span><span>Motion Designer</span><span>Brand
+                  Identity</span><span>Campaign Direction</span></div>
+            </div>
+            <div class="cr">
+              <div class="pn">
+                <h4>JIMI HONG</h4>
+                <p>소리를 움직임으로 만드는 디자이너입니다. 브랜드 아이덴티티, 모션 그래픽, 캠페인 디렉션, 소리에 맞춘 영상 편집을 시네마틱한 감각으로 만들어요.</p>
+                <p>브랜드 캠페인의 아트 디렉터가 되는 것이 목표예요. [소개 문구를 더 적어 주세요]</p>
+              </div>
+            </div>
+          </article>
+          <article class="cd" style="--c1:#1F1B8C;--c2:#120C5C">
+            <div class="cl">
+              <div class="nm">02</div>
+              <div>
+                <div class="vb">Using</div>
+                <h3>Software</h3>
+              </div>
+              <div class="tg"><span>Photoshop</span><span>Lightroom</span><span>Illustrator</span><span
+                  class="pl">+5</span></div>
+            </div>
+            <div class="cr">
+              <div class="apps">
+                <div class="app" style="color:#31A8FF;border-color:#31A8FF">Ps</div>
+                <div class="app" style="color:#74B6F2;border-color:#74B6F2">Lr</div>
+                <div class="app" style="color:#FF9A00;border-color:#FF9A00">Ai</div>
+                <div class="app" style="color:#FF3D9A;border-color:#FF3D9A">Id</div>
+                <div class="app" style="color:#C9A0FF;border-color:#C9A0FF">Pr</div>
+                <div class="app" style="color:#4DC8FF;border-color:#4DC8FF">Fg</div>
+                <div class="app" style="color:#fff;border-color:#fff">N</div>
+                <div class="app" style="color:#3B9CFF;border-color:#3B9CFF">VS</div>
+              </div>
+            </div>
+          </article>
+          <article class="cd" style="--c1:#2B1FA8;--c2:#150E68">
+            <div class="cl">
+              <div class="nm">03</div>
+              <div>
+                <div class="vb">Making</div>
+                <h3>Skill</h3>
+              </div>
+              <div class="tg"><span>3D Graphic</span><span>Branding</span><span>Website</span><span class="pl">+2</span>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="sk">
+                <div><svg viewBox="0 0 24 24">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+                    <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                  </svg>3D Graphic</div>
+                <div><svg viewBox="0 0 24 24">
+                    <path d="M12 3l9 9-9 9-9-9z" />
+                  </svg>Branding</div>
+                <div><svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 21h8M12 18v3" />
+                  </svg>Website</div>
+                <div><svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="M10 9l5 3-5 3z" />
+                  </svg>Video</div>
+                <div><svg viewBox="0 0 24 24">
+                    <rect x="3" y="7" width="18" height="13" rx="3" />
+                    <circle cx="12" cy="13.5" r="3.5" />
+                    <path d="M8 7l1.5-3h5L16 7" />
+                  </svg>Photo</div>
+              </div>
+            </div>
+          </article>
+          <article class="cd" style="--c1:#1A1480;--c2:#0B0840">
+            <div class="cl">
+              <div class="nm">04</div>
+              <div>
+                <div class="vb">Learning</div>
+                <h3>Education</h3>
+              </div>
+              <div class="tg"><span>Graphic Design</span><span>G102</span></div>
+            </div>
+            <div class="cr">
+              <div class="edu">
+                <div><b>Westlane Secondary School</b><span>[기간]</span></div>
+                <div><b>George Brown College</b><span>Graphic Design (G102) · [기간]</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="spc">
+        <div id="a0" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="project"></section>
+
+    <section id="end">
+      <div class="wrap">
+        <div class="cb rv" id="contact">
+          <h2>Let’s make<br>something move.</h2>
+          <div><button class="pill" id="mailbtn">contact me</button>
+            <div id="mail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mid">
+        <div id="aF" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Thanks for being here.</span><button class="pill" id="home">contact me ↑</button></footer>
+
+  <script>
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    let ac, muted = false, pulse = 0, vel = 0, lastY = 0;
+    function snd(f = 660, d = .14, type = 'sine', v = .06, to = 1.5) { if (muted) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * to, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(ac.destination); o.start(); o.stop(t + d) } catch (e) { } }
+    const S = { click: () => { snd(780, .1, 'sine', .06); pulse = 1 }, hover: () => snd(900, .07, 'sine', .03), tick: () => snd(1100, .06, 'square', .02), sweep: () => snd(220, 1.8, 'sine', .05, 4), end: () => snd(440, 1.2, 'sine', .05, .5) };
+    const show = n => $$('.st').forEach((e, i) => e.classList.toggle('on', i === n));
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) };
+    const lerp = (a, b, t) => a + (b - a) * t;
+    /* projects: rendered as full-screen sections */
+    const P = [
+      { c: 'Video Editing', t: ['Photoshop', 'Illustrator', 'InDesign'], n: [392, 523, 659] },
+      { c: 'HTML &amp; CSS &amp; JS', t: ['Visual Studio Code'], n: [330, 440, 587] },
+      { c: 'Illustration', t: ['Watercolor', 'Oil', 'Pencil'], n: [294, 392, 494] },
+      { c: 'Photography', t: ['iPhone 14 Pro', 'DSLR'], n: [349, 466, 622] },
+      { c: 'Graphic Design', t: ['Photoshop', 'Illustrator'], n: [311, 415, 554] },
+      { c: 'Motion Graphic', t: ['After Effects', 'Blender'], n: [370, 494, 740] }];
+    $('#project').innerHTML = P.map((p, i) => `<div class="pj"><div class="frame"><div class="pc"><div class="strip">${'<div class="tile">[이미지]</div>'.repeat(4)}</div></div><div class="ov"><div class="top"><span>[ project ${String(i + 1).padStart(2, '0')} / ${String(P.length).padStart(2, '0')} ]</span><span class="tags">${p.t.map(x => '<span>' + x + '</span>').join('')}</span></div><ul class="list"><li>[프로젝트명]<small>[기간]</small></li><li>[프로젝트명]<small>[기간]</small></li><li>[프로젝트명]<small>[기간]</small></li></ul><div class="bot"><div class="big">${p.c}</div><div class="meta"><dl><dt>Client</dt><dd>[클라이언트]</dd><dt>Role</dt><dd>[역할]</dd><dt>Year</dt><dd>[기간]</dd></dl><button class="pill snd" data-i="${i}">▶ 소리 듣기</button></div></div></div></div></div>`).join('');
+    $$('.snd').forEach(b => b.onclick = () => { pulse = 1; P[b.dataset.i].n.forEach((f, i) => setTimeout(() => snd(f, .4, 'sine', .07, 1.02), i * 190)) });
+    /* intro: voice -> wave -> circle -> flies into the header logo -> spreads */
+    const cv = $('#wave'), cx2 = cv.getContext('2d'), COL = ['#7B3FF2', '#3B6BFF', '#4DC8FF'];
+    let ph = '', pt = 0, VO = 0, spike = 0, speaking = false, chars = [], skipped = false; let TX = 47, TY = 38;
+    function setSub(t) { const s = $('#sub'); s.setAttribute('aria-label', t); s.textContent = ''; chars = [...t].map(ch => { const e = document.createElement('span'); e.textContent = ch; e.setAttribute('aria-hidden', 'true'); s.appendChild(e); return e }) }
+    function say(t) { speaking = true; try { if (!muted && window.speechSynthesis) { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.onboundary = () => { spike = 1 }; speechSynthesis.speak(u) } } catch (e) { } }
+    function finish() { ph = ''; try { speechSynthesis.cancel() } catch (e) { } cx2.clearRect(0, 0, cv.width, cv.height); const b = document.body; b.classList.add('in', 'arrived'); b.classList.remove('lock'); $('#intro').classList.add('off'); scrollTo(0, 0); tgt = cur = lastSet = 0 }
+    function loop(now) {
+      if (skipped || !ph) return;
+      const W = cv.width = innerWidth, H = cv.height = innerHeight, el = now / 1000, ts = (now - pt) / 1000, N = 170;
+      cx2.clearRect(0, 0, W, H);
+      const tg = speaking ? .3 + .7 * Math.abs(Math.sin(el * 9) * Math.sin(el * 3.7 + 1)) : .04;
+      VO += (Math.max(tg, spike) - VO) * .25; spike *= .9;
+      chars.forEach((e, i) => { e.style.transform = 'translateY(' + (Math.sin(i * .6 + el * 8) * VO * 10) + 'px)' });
+      const R0 = Math.min(W, H) * .15; let m = 0, cx = W / 2, cy = H / 2, R = R0, rg = 0;
+      if (ph === 'morph') { m = ease(ts / 1.8); if (ts > 2) { const li = $('.logo i'), r = li.getBoundingClientRect(), hr = hd.getBoundingClientRect(); TX = r.left + r.width / 2; TY = r.top - hr.top + r.height / 2; ph = 'fly'; pt = now; document.body.classList.add('in'); S.click() } }
+      else if (ph === 'fly') { m = 1; const f = ease(ts / 1.4); cx = W / 2 + (TX - W / 2) * f; cy = H / 2 + (TY - H / 2) * f; R = R0 + (9.5 - R0) * f; if (ts > 1.5) { ph = 'spread'; pt = now; document.body.classList.add('arrived'); $('#intro').classList.add('clear'); show(9); pulse = 1; snd(990, .5, 'triangle', .05, .6) } }
+      else if (ph === 'spread') { m = 1; cx = TX; cy = TY; R = 9.5; rg = ts / 1.7; if (ts > 2) { finish(); return } }
+      const k0 = R / R0;
+      for (let k = 0; k < 3; k++) {
+        cx2.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, a = u * 6.2832, env = Math.sin(u * Math.PI);
+          const lx = W * .2 + u * W * .6, ly = H / 2 + Math.sin(u * 16 + el * 4 + k) * H * .1 * env * (.1 + VO * 1.4);
+          const r = R + Math.sin(a * 6 + el * 4 + k) * (2 + VO * 14) * k0;
+          const px = lx + (cx + Math.cos(a) * r - lx) * m, py = ly + (cy + Math.sin(a) * r - ly) * m;
+          i ? cx2.lineTo(px, py) : cx2.moveTo(px, py)
+        }
+        cx2.strokeStyle = COL[k]; cx2.lineWidth = ph === 'spread' || ph === 'fly' ? 2.5 : 3; cx2.shadowBlur = 18; cx2.shadowColor = COL[k]; cx2.stroke()
+      }
+      for (let j = 0; j < 4; j++) { const f = ease(rg - j * .12); if (f > 0 && f < 1) { cx2.beginPath(); cx2.arc(TX, TY, 9 + f * Math.hypot(W, H), 0, 6.2832); cx2.strokeStyle = COL[j % 3]; cx2.globalAlpha = (1 - f) * .85; cx2.lineWidth = 2.5; cx2.stroke(); cx2.globalAlpha = 1 } }
+      requestAnimationFrame(loop)
+    }
+    async function intro() {
+      S.click(); show(1); await wait(700); ph = 'voice'; pt = performance.now(); requestAnimationFrame(loop);
+      setSub('Welcome, nice to meet you.'); say('Welcome, nice to meet you.'); await wait(2900); speaking = false; await wait(400);
+      if (skipped) return; ph = 'morph'; pt = performance.now(); show(2); S.sweep()
+    }
+    $('#start').onclick = intro;
+    $('#skip').onclick = () => { skipped = true; finish() };
+    $('#mute').onclick = e => { muted = !muted; e.currentTarget.textContent = muted ? '×' : '♪'; e.currentTarget.setAttribute('aria-label', muted ? '효과음 켜기' : '효과음 끄기'); if (muted) try { speechSynthesis.cancel() } catch (x) { } };
+    $$('.pill,nav a,.sc').forEach(e => e.addEventListener('mouseenter', S.hover));
+    addEventListener('pointerdown', e => { if (!document.body.classList.contains('in')) return; pulse = 1; const r = document.createElement('i'); r.className = 'rip'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 950) });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); if (document.body.classList.contains('in')) S.tick() } }), { threshold: .25 });
+    $$('.rv').forEach(e => io.observe(e));
+    /* one circular object: hero orb -> grows into the background -> becomes the project frame -> back to an orb at the end */
+    const oph = $('#oph'), grw = $('#grow'), hw = $('#hero .wrap'), scn = $$('.scn'), scs = $$('[data-sc]'), abt = $('#about'), prj = $('#project'), endS = $('#end');
+    const mor = $('#morph'), anc = [$('#a0'), ...$$('.frame'), $('#aF')], LAST = anc.length - 1, HU = [0, 35, 80, 130, 190, 250, 310, 0];
+    let ky = [];
+    function calcKeys() { ky = anc.map(a => { const r = a.getBoundingClientRect(); return r.top + scrollY + r.height / 2 - innerHeight / 2 }) }
+    function orbUpdate() {
+      const r = oph.getBoundingClientRect(), W = innerWidth, H = innerHeight, sz = r.width || 260, p = Math.min(1, Math.max(0, scrollY / (H * .85))), e = p * p * (3 - 2 * p), cx = r.left + r.width / 2, cy = r.top + r.height / 2, x = cx + (W / 2 - cx) * e, y = cy + (H / 2 - cy) * e, k = Math.pow(Math.hypot(W, H) / sz * 1.1, e);
+      grw.style.width = grw.style.height = sz + 'px'; grw.style.transform = 'translate(' + (x - sz / 2) + 'px,' + (y - sz / 2) + 'px) scale(' + k + ')'; hw.style.opacity = Math.max(0, 1 - e * 1.7);
+      let n = 0; scs.forEach(q => { if (q.getBoundingClientRect().top < H * .5) n = Math.max(n, +q.dataset.sc) }); scn.forEach((q, i) => q.classList.toggle('on', i + 1 <= n)); document.body.classList.toggle('noscn', abt.getBoundingClientRect().top < H * .6)
+    }
+    function morphUpdate() {
+      if (!ky.length) return; const y = scrollY, H = innerHeight; let k = 0; while (k < ky.length - 2 && y >= ky[k + 1]) k++;
+      const t = Math.min(1, Math.max(0, (y - ky[k]) / (ky[k + 1] - ky[k]))), e = ease(t), A = anc[k].getBoundingClientRect(), B = anc[k + 1].getBoundingClientRect();
+      const w = lerp(A.width, B.width, t), h = lerp(A.height, B.height, t), x = lerp(A.left, B.left, t), yy = lerp(A.top, B.top, t);
+      const ra = (k === 0 || k === LAST) ? Math.min(A.width, A.height) / 2 : 28, rb = (k + 1 === LAST) ? Math.min(B.width, B.height) / 2 : 28;
+      mor.style.width = w + 'px'; mor.style.height = h + 'px'; mor.style.transform = 'translate(' + x + 'px,' + yy + 'px)'; mor.style.borderRadius = lerp(ra, rb, e) + 'px';
+      mor.style.filter = 'hue-rotate(' + lerp(HU[k], HU[k + 1], e) + 'deg)';
+      mor.style.opacity = Math.min(1, Math.max(0, (y - (ky[0] - H * .9)) / (H * .45)))
+    }
+    /* floating circles and strokes: drift and pulse with scroll */
+    const ams = $$('.am');
+    function ambUpdate(now) { const W = innerWidth, H = innerHeight, y = scrollY; ams.forEach((a, i) => { const s = +a.dataset.s, ty = Math.sin(y * .0016 * Math.abs(s) + i) * H * .14 * Math.sign(s), tx = Math.cos(y * .0011 * Math.abs(s) + i * 2) * W * .05, sc = 1 + Math.sin(y * .003 + i) * .07 + vel * .006; a.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + sc + ')' }) }
+    (function fr(now) { vel *= .92; pulse *= .95; ambUpdate(now); requestAnimationFrame(fr) })();
+    const stage = $('.stage'), cds = $$('.cd');
+    function cardUpdate() {
+      const H = innerHeight, r = stage.getBoundingClientRect(), p = Math.min(cds.length - 1, Math.max(0, -r.top / H));
+      cds.forEach((c, i) => {
+        const t = i === 0 ? 1 : Math.min(1, Math.max(0, p - (i - 1))), d = Math.min(3, Math.max(0, p - i)), e = 1 - Math.pow(1 - t, 3);
+        c.style.transform = 'translateY(' + ((1 - e) * (H + 80) - d * 18) + 'px) rotate(' + ((1 - e) * (i % 2 ? 2.4 : -2.4)) + 'deg) scale(' + (1 - d * .045) + ')'; c.style.filter = 'brightness(' + (1 - d * .22) + ')'; c.style.zIndex = i
+      })
+    }
+    function navUpdate() {
+      const y = scrollY, H = innerHeight, top = e => e.getBoundingClientRect().top + y, b = [0, top(abt), top(prj), top(endS), document.documentElement.scrollHeight], m = y + H * .5; let ix = 0; for (let i = 1; i < 4; i++)if (m >= b[i]) ix = i;
+      navA.forEach((a, i) => { a.classList.toggle('act', i === ix); a.style.setProperty('--pg', m < b[i] ? 0 : Math.min(1, (m - b[i]) / (b[i + 1] - b[i]))) })
+    }
+    const hd = $('#hd'), frames = $$('.frame'), strips = $$('.strip'), navA = $$('nav a');
+    function sc() {
+      const y = scrollY; vel = Math.min(60, Math.abs(y - lastY)); lastY = y; hd.classList.toggle('bgd', y > 60); orbUpdate(); morphUpdate();
+      frames.forEach((f, i) => { const b = f.getBoundingClientRect(), p = (b.top + b.height / 2) / innerHeight - .5; strips[i].style.transform = 'translateX(' + (-p * 260 - 60) + 'px)' });
+      navUpdate(); cardUpdate()
+    }
+    addEventListener('scroll', sc, { passive: true }); addEventListener('resize', () => { calcKeys(); sc() }); addEventListener('load', () => { calcKeys(); sc() }); calcKeys(); sc();
+    /* smooth scroll */
+    let tgt = scrollY, cur = scrollY, lastSet = scrollY; const smooth = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    function smTo(y) { tgt = Math.min(maxY(), Math.max(0, y)) }
+    if (smooth) {
+      addEventListener('wheel', e => { if (e.ctrlKey || document.body.classList.contains('lock')) return; e.preventDefault(); smTo(tgt + e.deltaY * (e.deltaMode === 1 ? 32 : 1)) }, { passive: false });
+      addEventListener('scroll', () => { if (Math.abs(scrollY - lastSet) > 2) { tgt = cur = lastSet = scrollY } }, { passive: true });
+      $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); S.hover(); smTo(t.getBoundingClientRect().top + scrollY) }));
+      (function sl() { const d = tgt - cur; if (Math.abs(d) > .3) { cur += d * .09; lastSet = cur; scrollTo(0, cur) } requestAnimationFrame(sl) })();
+    }
+    $('#home').onclick = () => { S.end(); smTo(0) };
+    $('#mailbtn').onclick = () => { S.click(); $('#mail').textContent = '[여기에 내 이메일을 넣어 주세요]' };
+  </script>
+</body>
+
+</html>
